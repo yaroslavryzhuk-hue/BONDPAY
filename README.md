@@ -1,19 +1,17 @@
 # BONDPAY SOLUTIONS LTD
 
-English-language one-page digital asset wallet presentation site. Pastel pink and blue visual identity, responsive layout, original SVG brand mark, interactive illustrative portfolio, animated graphics, FAQ, and company information.
+Official company website with a wallet application form. The portfolio figures are illustrative; wallet access is subject to onboarding, verification and availability.
 
-## Local preview
+## Cloudflare Workers
 
-Run `python3 -m http.server 8080 --directory public`, then open http://localhost:8080.
+Connect the repository to Worker bondpay, branch main, no build command, deploy command `npx wrangler deploy`. The configuration serves public assets and routes /api/application to src/worker.js.
 
-## Deploy to Cloudflare Workers
+## Enable application email delivery
 
-Connect this repository to a new Worker named `bondpay`. Production branch: main. Root directory: repository root. Build command: none. Deploy command: `npx wrangler deploy`. The included wrangler.jsonc points to the public directory. No environment variables are required. After deployment, add the verified custom domain via the Worker's Domains settings; Cloudflare creates its DNS records.
+1. In Resend, verify a sending domain or subdomain and create a sending API key.
+2. In Cloudflare Workers & Pages → bondpay → Settings → Variables and Secrets add RESEND_API_KEY as a Secret and RESEND_FROM as a variable (a sender address on your verified domain, e.g. Bondpay <applications@your-verified-domain>).
+3. Deploy and submit a test application using your own contact details. Confirm arrival at BONDPAY_SOLUTIONS@proton.me.
 
-Alternatively, Cloudflare Pages: framework None, no build command, output directory `public`.
+The destination is fixed in server code. The API validates name/email, checks origin, limits request size and rate, and reports success only when the email provider accepts the message. No passwords or wallet keys are collected. The provider must be configured before submissions work. The privacy notice should be reviewed against actual company data handling before launch.
 
-## Production boundaries
-
-This is an informational website and not an operational wallet. All sample balances and charts are fictional. No backend, account registration, real transactions, private keys or deposit addresses are included. Confirm actual services, regulatory status, support contact, assets, fees, legal terms and privacy disclosures before connecting a live platform.
-
-Company information supplied by the project owner: BONDPAY SOLUTIONS LTD, BC1617190, 2135 Allison Road, Vancouver, BC V6T 1T5, Canada.
+Company: BONDPAY SOLUTIONS LTD, BC1617190, 2135 Allison Road, Vancouver, BC V6T 1T5, Canada.
